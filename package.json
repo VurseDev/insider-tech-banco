@@ -3,15 +3,26 @@
   "version": "1.0.50",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "dbGenerate": "bun --env-file .env --bun drizzle-kit generate",
+    "migrate": "bun --env-file .env --bun drizzle-kit migrate",
     "dev": "bun run --watch src/index.ts"
   },
   "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.5.5",
+    "@elysiajs/openapi": "^1.4.14",
+    "better-auth": "^1.5.5",
+    "drizzle-orm": "^0.45.1",
     "elysia": "latest",
+    "env": "^0.0.2",
     "http": "^0.0.1-security",
-    "httpie": "^1.1.2"
+    "httpie": "^1.1.2",
+    "pg": "^8.20.0",
+    "postgres": "^3.4.8",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
-    "bun-types": "latest"
+    "bun-types": "latest",
+    "drizzle-kit": "^0.31.9"
   },
   "module": "src/index.js"
 }

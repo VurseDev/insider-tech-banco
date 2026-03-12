@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres-auth
+    environment:
+      POSTGRES_DB: bun
+      POSTGRES_USER: bun_user
+      POSTGRES_PASSWORD: bun_password
+    ports:
+      - "3355:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - postgres-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  postgres-network:
+    driver: bridge
