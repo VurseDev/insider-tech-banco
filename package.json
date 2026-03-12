@@ -6,7 +6,9 @@
     "dev": "bun run --watch src/index.ts"
   },
   "dependencies": {
-    "elysia": "latest"
+    "elysia": "latest",
+    "http": "^0.0.1-security",
+    "httpie": "^1.1.2"
   },
   "devDependencies": {
     "bun-types": "latest"
