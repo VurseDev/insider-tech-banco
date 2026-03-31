@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `money` integer DEFAULT 0 NOT NULL;

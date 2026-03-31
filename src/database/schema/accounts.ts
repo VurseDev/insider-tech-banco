@@ -1,15 +1,14 @@
 import { relations } from "drizzle-orm";
 import {
-  pgTable,
+  sqliteTable,
   text,
-  timestamp,
-  boolean,
-  index,
-  uuid,
-} from "drizzle-orm/pg-core";
+  integer,
+  real,
+  blob,
+} from "drizzle-orm/sqlite-core";
 import { users } from "./users";
 import { randomUUIDv7 } from "bun";
-export const accounts = pgTable(
+export const accounts = sqliteTable(
   "accounts",
   {
     id: text("id").primaryKey(),
@@ -21,14 +20,14 @@ export const accounts = pgTable(
     accessToken: text("access_token"),
     refreshToken: text("refresh_token"),
     idToken: text("id_token"),
-    accessTokenExpiresAt: timestamp("access_token_expires_at"),
-    refreshTokenExpiresAt: timestamp("refresh_token_expires_at"),
+    accessTokenExpiresAt: integer("access_token_expires_at", { mode: "timestamp" }),
+    refreshTokenExpiresAt: integer("refresh_token_expires_at", { mode: "timestamp" }),
     scope: text("scope"),
     password: text("password"),
-    createdAt: timestamp("created_at").notNull(),
-    updatedAt: timestamp("updated_at")
+    createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
+    updatedAt: integer("updated_at", { mode: "timestamp" })
       .$onUpdate(() => new Date())
       .notNull(),
   },
-  (table) => [index("accounts_userId_idx").on(table.userId)],
+  (table) => [],
 );

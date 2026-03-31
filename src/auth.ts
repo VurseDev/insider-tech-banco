@@ -9,7 +9,7 @@ export const auth = betterAuth({
   plugins: [openAPI()],
 
   database: drizzleAdapter(db, {
-    provider: "pg",
+    provider: "sqlite",
     usePlural: true,
   }),
   emailAndPassword: {

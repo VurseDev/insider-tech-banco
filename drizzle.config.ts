@@ -5,7 +5,7 @@ import { randomUUIDv7 } from "bun";
 export default defineConfig({
   schema: "./src/database/schema",
   out: "./src/database/migrations",
-  dialect: "postgresql",
+  dialect: "sqlite",
   dbCredentials: {
     url: env.DATABASE_URL,
   },

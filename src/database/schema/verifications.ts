@@ -1,24 +1,23 @@
 import { relations } from "drizzle-orm";
 import {
-  pgTable,
+  sqliteTable,
   text,
-  timestamp,
-  boolean,
-  index,
-  uuid,
-} from "drizzle-orm/pg-core";
+  integer,
+  real,
+  blob,
+} from "drizzle-orm/sqlite-core";
 import { randomUUIDv7 } from "bun";
-export const verifications = pgTable(
+export const verifications = sqliteTable(
   "verifications",
   {
     id: text("id").primaryKey(),
     identifier: text("identifier").notNull(),
     value: text("value").notNull(),
-    expiresAt: timestamp("expires_at").notNull(),
-    createdAt: timestamp("created_at").notNull(),
-    updatedAt: timestamp("updated_at")
+    expiresAt: integer("expires_at", { mode: "timestamp" }).notNull(),
+    createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
+    updatedAt: integer("updated_at", { mode: "timestamp" })
       .$onUpdate(() => new Date())
       .notNull(),
   },
-  (table) => [index("verifications_identifier_idx").on(table.identifier)],
+  (table) => [],
 );
